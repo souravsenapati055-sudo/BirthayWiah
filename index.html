@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Satoshi', sans-serif;
+            background: #0c0a09;
+            overflow-x: hidden;
+        }
+
+        /* Aurora Background */
+        .aurora {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, hsla(333, 70%, 55%, .4), transparent 60%),
+                radial-gradient(circle at 80% 20%, hsla(282, 82%, 54%, .3), transparent 60%),
+                radial-gradient(circle at 50% 80%, hsla(210, 89%, 60%, .3), transparent 60%),
+                radial-gradient(circle at 70% 60%, hsla(35, 90%, 60%, .3), transparent 60%);
+            animation: auroraMove 18s ease-in-out infinite alternate;
+            z-index: -3;
+        }
+
+        @keyframes auroraMove {
+            0% {
+                filter: hue-rotate(0deg) blur(60px);
+            }
+
+            100% {
+                filter: hue-rotate(40deg) blur(80px);
+            }
+        }
+
+        /* Glass Card */
+        .glass {
+            background: rgba(15, 15, 15, 0.55);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(90deg, #ffd1e8, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #ff4d8d, #ff1f5a);
+            box-shadow: 0 0 25px rgba(255, 77, 141, .6);
+            transition: all .3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 0 45px rgba(255, 77, 141, .9);
+        }
+
+        .btn:active {
+            transform: scale(.97);
+        }
+
+        /* Progress */
+        .progress-track {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #ff4d8d, #ff1f5a);
+        }
+
+        /* Polaroid */
+        .polaroid {
+            background: #fff;
+            padding: 12px 12px 40px;
+            transform: rotate(-4deg);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, .6);
+            transition: transform .3s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+    </style>
+</head>
+
+<body class="text-gray-200">
+
+    <div class="aurora"></div>
+    <canvas id="heartsCanvas" class="fixed inset-0 -z-10"></canvas>
+
+    <!-- Progress -->
+    <div class="fixed top-4 left-1/2 -translate-x-1/2 w-64 h-2 rounded-full progress-track">
+        <div id="progress" class="h-2 w-0 rounded-full progress-bar transition-all"></div>
+    </div>
+
+    <!-- Steps -->
+    <main class="min-h-screen flex items-center justify-center p-6">
+        <div id="steps" class="relative w-full max-w-3xl">
+
+            <!-- STEP 1 -->
+            <section class="step glass p-10 rounded-3xl text-center space-y-6">
+                <div class="text-6xl animate-pulse">❤️</div>
+                <h1 class="text-4xl">Hey Beautiful,</h1>
+                <p>I built a little world for you, just to bring a smile to your face on your special day.</p>
+                <button class="btn px-8 py-3 rounded-full font-bold text-white">Let's Begin</button>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="step glass p-10 rounded-3xl text-center space-y-6 hidden">
+                <div class="text-6xl">🎉</div>
+                <h1 class="text-4xl">Happy Birthday!</h1>
+                <p>Another year of you making the world brighter. Your existence is a gift.</p>
+                <button class="btn px-8 py-3 rounded-full font-bold text-white">There's more...</button>
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="step glass p-10 rounded-3xl space-y-6 hidden">
+                <h1 class="text-3xl text-center">A Few Things I Adore About You</h1>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="glass p-5 rounded-2xl md:col-span-2">
+                        <h2>✨ Your Unmatched Kindness</h2>
+                        <p>The warmth you show everyone is truly rare.</p>
+                    </div>
+                    <div class="glass p-5 rounded-2xl">
+                        <h2>😊 That Smile</h2>
+                        <p>It's a work of art.</p>
+                    </div>
+                    <div class="glass p-5 rounded-2xl md:col-span-2">
+                        <h2>🌟 Your Radiant Spirit</h2>
+                        <p>Your passion makes life feel more exciting.</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn px-8 py-3 rounded-full font-bold text-white">Remember this?</button>
+                </div>
+            </section>
+
+            <!-- STEP 4 -->
+            <!-- STEP 4 -->
+            <section class="step glass p-10 rounded-3xl text-center space-y-6 hidden">
+                <h1 class="text-4xl">Just You.</h1>
+
+                <div class="flex justify-center">
+                    <div class="polaroid">
+                        <img src="image.jpeg" class="w-64 h-auto">
+                        <p class="text-black mt-2">My cutiepie ❤️</p>
+                    </div>
+                </div>
+
+                <p>
+                    This picture says it all — your vibe, the quiet magic you carry.
+                    You have this effortless way of making the world feel lighter just by being you.
+                </p>
+
+                <button class="btn px-8 py-3 rounded-full font-bold text-white">
+                    One last thing...
+                </button>
+            </section>
+
+            <!-- STEP 5 -->
+            <section class="step glass p-10 rounded-3xl text-center space-y-6 hidden">
+                <div class="text-6xl">🎂</div>
+                <h1 class="text-4xl">My Wish For You</h1>
+                <p>May the next year bring you love, success, and happiness.</p>
+
+                <p id="finalText" class="text-3xl font-bold opacity-0 mt-6">
+                    Happy Birthday, my love! ❤️
+                </p>
+
+                <button id="celebrate" class="btn px-8 py-3 rounded-full font-bold text-white">
+                    Celebrate!
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        /* Step Navigation */
+        const steps = document.querySelectorAll('.step');
+        const progress = document.getElementById('progress');
+        let current = 0;
+
+        function showStep(i) {
+            steps[current].classList.add('hidden');
+            steps[i].classList.remove('hidden');
+            gsap.fromTo(steps[i], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .8 });
+            progress.style.width = ((i + 1) / steps.length) * 100 + '%';
+            current = i;
+        }
+
+        document.querySelectorAll('.btn').forEach((btn, idx) => {
+            if (idx < 4) {
+                btn.onclick = () => showStep(current + 1);
+            }
+        });
+
+        /* Finale */
+        document.getElementById('celebrate').onclick = () => {
+            document.getElementById('celebrate').disabled = true;
+            gsap.to('#celebrate', { opacity: 0, duration: .5 });
+            gsap.to('#finalText', { opacity: 1, y: -10, duration: 1 });
+
+            // Confetti
+            confetti({ particleCount: 200, spread: 120, origin: { x: 0 } });
+            confetti({ particleCount: 200, spread: 120, origin: { x: 1 } });
+
+            const end = Date.now() + 5000;
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    emojis: ['❤️', '💖', '✨'],
+                    origin: { x: Math.random(), y: 0 }
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            })();
+        };
+
+        /* THREE.JS HEARTS */
+        const canvas = document.getElementById('heartsCanvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1, 100);
+        camera.position.z = 20;
+        renderer.setSize(innerWidth, innerHeight);
+
+        const hearts = [];
+        const geometry = new THREE.TorusGeometry(1, .4, 16, 100);
+        for (let i = 0; i < 22; i++) {
+            const mat = new THREE.MeshStandardMaterial({ color: 0xff5a8a, metalness: .6, roughness: .2 });
+            const h = new THREE.Mesh(geometry, mat);
+            h.position.set(
+                (Math.random() - .5) * 30,
+                (Math.random() - .5) * 20,
+                (Math.random() - .5) * 20
+            );
+            h.rotation.set(Math.random(), Math.random(), Math.random());
+            scene.add(h);
+            hearts.push(h);
+        }
+
+        scene.add(new THREE.AmbientLight(0xffffff, 1));
+
+        function animate() {
+            hearts.forEach(h => {
+                h.rotation.y += .002;
+                h.position.y += Math.sin(Date.now() / 1000 + h.position.x) * .002;
+            });
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.onresize = () => {
+            camera.aspect = innerWidth / innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(innerWidth, innerHeight);
+        }
+    </script>
+</body>
+
+</html>
